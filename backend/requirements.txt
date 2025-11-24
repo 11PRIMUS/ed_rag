@@ -10,3 +10,4 @@ python-multipart
 numpy
 openai
 python-dotenv
+supabase
