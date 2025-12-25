@@ -116,7 +116,7 @@ def add_chunks(filename: str, chunks: Sequence[str], metadata: Sequence[dict]) -
     supabase_rows: List[Dict[str, Any]] = []
     for text, embedding, meta in zip(chunks, embeddings, metadata):
         chunk_key = f"{filename}|{meta.get('page')}|{meta.get('chunk')}"
-        # Deterministic id prevents duplicating embeddings when the same chunk is processed again.
+        # deterministic id prevents duplicating embeddings when the same chunk is processed again.
         chunk_id = str(uuid.uuid5(uuid.NAMESPACE_URL, chunk_key))
 
         supabase_rows.append(

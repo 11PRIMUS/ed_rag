@@ -6,7 +6,6 @@ function App() {
   const [messages, setMessages] = useState([])
   const [inputMessage, setInputMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  // Backend URL: can be overridden by Vite env var VITE_API_URL
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
   const toggleChat = () => {
@@ -29,7 +28,6 @@ function App() {
       })
 
       const data = await response.json()
-      // backend returns { answer: string, sources: [...] }
       const botText = data.answer || 'Sorry, I could not process that.'
       const botMessage = { text: botText, sender: 'bot' }
       setMessages(prev => [...prev, botMessage])
@@ -49,14 +47,14 @@ function App() {
     <div className="antialiased">
       <div className="chat-launcher" onClick={toggleChat}>
         <div className="avatar-wrap">
-          <img src="/src/assets/robot-removebg-preview.png" className="launcher-avatar" />
+          <img src="/src/assets/robot_bg.png" className="launcher-avatar" />
         </div>
       </div>
 
       {isChatOpen && (
         <div className="chatbox">
           <div className="chatbox-header">
-            <h3>Chat Assistant</h3>
+            <h3>Nova</h3>
             <button className="chatbox-close" onClick={toggleChat}>×</button>
           </div>
 
